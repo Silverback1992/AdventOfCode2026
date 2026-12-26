@@ -2,82 +2,60 @@
 
 string[] buttonArray = buttons.Split(" ");
 
+// Part 1
+
 var possibleValues = new HashSet<int>();
 
 foreach (var button1 in buttonArray)
 {
-    AddSingle(button1, possibleValues);
+    possibleValues.Add(AddSequence(button1));
 
     foreach (var button2 in buttonArray)
     {
-        AddTwo(button1, button2, possibleValues);
+        possibleValues.Add(AddSequence(button1, button2));
 
         foreach (var button3 in buttonArray)
         {
-            AddThree(button1, button2, button3, possibleValues);
+            possibleValues.Add(AddSequence(button1, button2, button3));
         }
     }
 }
 
 Console.WriteLine($"Part 1 solution: {possibleValues.Sum()}");
 
-static void AddSingle(string button, HashSet<int> possibleValues)
-{
-    int value = Calculate(0, button);
+// Part 2
+var possibleValues2 = new HashSet<int>();
 
-    possibleValues.Add(value);
+foreach (var button in buttonArray)
+{
+    int value = AddSequence(button);
+    int pos = 0;
+
+    while (value <= 9999)
+    {
+        int previousValue = value;
+        possibleValues2.Add(value);
+        value = Calculate(value, buttonArray[pos]);
+
+        if (value == previousValue)
+        {
+            pos++;
+        }
+    }
 }
 
-static void AddTwo(string button1, string button2, HashSet<int> possibleValues)
+Console.WriteLine($"Part 2 solution: {possibleValues2.Sum()}");
+
+static int AddSequence(params string[] buttons)
 {
-    int value1 = Calculate(0, button1);
-    value1 = Calculate(value1, button2);
+    int value = 0;
 
-    possibleValues.Add(value1);
+    foreach (var button in buttons)
+    {
+        value = Calculate(value, button);
+    }
 
-    int value2 = Calculate(0, button2);
-    value2 = Calculate(value2, button1);
-
-    possibleValues.Add(value2);
-}
-
-static void AddThree(string button1, string button2, string button3, HashSet<int> possibleValues)
-{
-    int value1 = Calculate(0, button1);
-    value1 = Calculate(value1, button2);
-    value1 = Calculate(value1, button3);
-
-    possibleValues.Add(value1);
-
-    int value2 = Calculate(0, button1);
-    value2 = Calculate(value2, button3);
-    value2 = Calculate(value2, button2);
-
-    possibleValues.Add(value2);
-
-    int value3 = Calculate(0, button2);
-    value3 = Calculate(value3, button1);
-    value3 = Calculate(value3, button3);
-
-    possibleValues.Add(value3);
-
-    int value4 = Calculate(0, button2);
-    value4 = Calculate(value4, button3);
-    value4 = Calculate(value4, button1);
-
-    possibleValues.Add(value4);
-
-    int value5 = Calculate(0, button3);
-    value5 = Calculate(value5, button1);
-    value5 = Calculate(value5, button2);
-
-    possibleValues.Add(value5);
-
-    int value6 = Calculate(0, button3);
-    value6 = Calculate(value6, button2);
-    value6 = Calculate(value6, button1);
-
-    possibleValues.Add(value6);
+    return value;
 }
 
 static int Calculate(int value, string button)
