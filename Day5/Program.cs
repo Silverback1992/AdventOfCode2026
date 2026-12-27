@@ -26,16 +26,52 @@ Console.WriteLine($"Part 1 solution: {possibleValues.Sum()}");
 // Part 2
 var possibleValues2 = new HashSet<int>();
 
+//int pos = 0;
+//int value = 0;
+//int prevValue = 0;
+
+//while (true)
+//{
+//    if (pos >= buttonArray.Length)
+//    {
+//        break;
+//    }
+
+//    prevValue = value;
+//    value = Calculate(value, buttonArray[pos]);
+
+//    if (value > 9999)
+//    {
+//        value = prevValue;
+//        pos++;
+//        continue;
+//    }
+
+//    possibleValues2.Add(value);
+
+//    if (value == prevValue)
+//    {
+//        pos++;
+//    }
+//}
+
 foreach (var button in buttonArray)
 {
     int value = AddSequence(button);
     int pos = 0;
 
-    while (value <= 9999)
+    while (pos < buttonArray.Length)
     {
         int previousValue = value;
         possibleValues2.Add(value);
         value = Calculate(value, buttonArray[pos]);
+
+        if (value > 9999)
+        {
+            value = previousValue;
+            pos++;
+            continue;
+        }
 
         if (value == previousValue)
         {
