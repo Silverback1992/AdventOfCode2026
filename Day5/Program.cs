@@ -45,12 +45,12 @@ static void RecursionMaybe(HashSet<int> possibleValues2, int value, string[] but
 
         if (newValue > 9999)
         {
-            return;
+            continue;
         }
 
         if (possibleValues2.Contains(newValue))
         {
-            return;
+            continue;
         }
 
         possibleValues2.Add(newValue);
