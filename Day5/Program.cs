@@ -59,23 +59,31 @@ foreach (var button in buttonArray)
 {
     int value = AddSequence(button);
     int pos = 0;
+    int subPos = 0;
 
     while (pos < buttonArray.Length)
     {
+        if (subPos >= buttonArray.Length)
+        {
+            pos++;
+            subPos = pos;
+            continue;
+        }
+
         int previousValue = value;
         possibleValues2.Add(value);
-        value = Calculate(value, buttonArray[pos]);
+        value = Calculate(value, buttonArray[subPos]);
 
         if (value > 9999)
         {
             value = previousValue;
-            pos++;
+            subPos++;
             continue;
         }
 
         if (value == previousValue)
         {
-            pos++;
+            subPos++;
         }
     }
 }
