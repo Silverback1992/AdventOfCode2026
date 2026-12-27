@@ -24,6 +24,7 @@ foreach (var button1 in buttonArray)
 Console.WriteLine($"Part 1 solution: {possibleValues.Sum()}");
 
 // Part 2
+
 var possibleValues2 = new HashSet<int>();
 
 foreach (var button in buttonArray)
@@ -58,6 +59,29 @@ static void RecursionMaybe(HashSet<int> possibleValues2, int value, string[] but
         RecursionMaybe(possibleValues2, newValue, buttonArray);
     }
 }
+
+// Claude's solution for part 2 with Queue
+
+var seen = new HashSet<int> { 0 };
+var todo = new Queue<int>();
+todo.Enqueue(0);
+
+while (todo.Count > 0)
+{
+    int value = todo.Dequeue();
+
+    foreach (var button in buttonArray)
+    {
+        int newValue = Calculate(value, button);
+
+        if (newValue <= 9999 && seen.Add(newValue))
+        {
+            todo.Enqueue(newValue);
+        }
+    }
+}
+
+Console.WriteLine($"Part 2 solution: {seen.Sum()}");
 
 static int AddSequence(params string[] buttons)
 {
