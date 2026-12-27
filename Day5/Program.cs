@@ -30,6 +30,8 @@ foreach (var button in buttonArray)
 {
     int value = AddSequence(button);
 
+    possibleValues2.Add(value);
+
     RecursionMaybe(possibleValues2, value, buttonArray);
 }
 
@@ -37,25 +39,23 @@ Console.WriteLine($"Part 2 solution: {possibleValues2.Sum()}");
 
 static void RecursionMaybe(HashSet<int> possibleValues2, int value, string[] buttonArray)
 {
-    possibleValues2.Add(value);
-
     foreach (var button in buttonArray)
     {
-        int previousValue = value;
-        value = Calculate(value, button);
+        int newValue = Calculate(value, button);
 
-        if (value > 9999)
-        {
-            value = previousValue;
-            return;
-        }
-
-        if (previousValue == value)
+        if (newValue > 9999)
         {
             return;
         }
 
-        RecursionMaybe(possibleValues2, value, buttonArray);
+        if (possibleValues2.Contains(newValue))
+        {
+            return;
+        }
+
+        possibleValues2.Add(newValue);
+
+        RecursionMaybe(possibleValues2, newValue, buttonArray);
     }
 }
 
