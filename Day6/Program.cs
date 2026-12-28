@@ -61,17 +61,64 @@ Console.WriteLine($"Part 1 solution: {innerSquare.Keys.First()}");
 
 // Part 2
 
-int lengthFrom1To2026 = FindLength(edges, "1", "2026");
-int lengthFrom2To2026 = FindLength(edges, "2", "2026");
-int lengthFrom3To2026 = FindLength(edges, "3", "2026");
+var fixCoordinatedOnes = new Dictionary<string, (int, int)>
+{
+    ["1"] = (47, 30),
+    ["2"] = (29, 59),
+    ["3"] = (56, 35)
+};
 
-var possibleCoordinates1 = FindPossibleCoordinates(lengthFrom1To2026, 47, 30);
-var possibleCoordinates2 = FindPossibleCoordinates(lengthFrom2To2026, 29, 59);
-var possibleCoordinates3 = FindPossibleCoordinates(lengthFrom3To2026, 56, 35);
+var orderedEdges = edges.Keys.OrderByDescending(x => int.Parse(x)).ToList();
 
-var result = possibleCoordinates1.Intersect(possibleCoordinates2).Intersect(possibleCoordinates3);
+while (fixCoordinatedOnes.ContainsKey("2026") == false)
+{
+    for(int i = 0; i < orderedEdges.Count; i++)
+    {
+        var edgeId = orderedEdges[i];
+        if (fixCoordinatedOnes.ContainsKey(edgeId))
+        {
+            continue;
+        }
 
-Console.WriteLine();
+        var lengths = new Dictionary<string, int>();
+
+        foreach (var (edge, coordinates) in fixCoordinatedOnes)
+        {
+            lengths.Add(edge, FindLength(edges, edge, edgeId));
+        }
+
+        var intersection = new HashSet<string>();
+
+        foreach (var length in lengths)
+        {
+            var (x, y) = fixCoordinatedOnes[length.Key];
+            var possibleCoordinates = FindPossibleCoordinates(length.Value, x, y);
+
+            if (intersection.Count == 0)
+            {
+                intersection = possibleCoordinates;
+            }
+            else
+            {
+                intersection.IntersectWith(possibleCoordinates);
+            }
+        }
+
+        if (intersection.Count == 1)
+        {
+            var coordinates = intersection.First().Split(",");
+            fixCoordinatedOnes.Add(edgeId, (int.Parse(coordinates[0]), int.Parse(coordinates[1])));
+            i = -1;
+
+            if (edgeId == "2026")
+            {
+                break;
+            }
+        }
+    }
+}
+
+Console.WriteLine($"Part 2 solution: {fixCoordinatedOnes["2026"]}");
 
 static int FindLength(Dictionary<string, HashSet<string>> edges, string startEdge, string targetEdge)
 {
@@ -121,7 +168,7 @@ static HashSet<string> FindPossibleCoordinates(int length, int x, int y)
 
     var possibleCoordinates = new HashSet<string>();
 
-    while (from != length)
+    while (from <= length)
     {
         possibleCoordinates.Add($"{x + from},{y + to}");
         possibleCoordinates.Add($"{x - from},{y - to}");
