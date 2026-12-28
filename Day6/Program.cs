@@ -24,6 +24,8 @@ foreach (var (edge, connections) in edgesAndConnections)
     }
 }
 
+// Part 1
+
 var outerSquare = edges.Where(x => x.Value.Count < 4).ToDictionary(x => x.Key, x => x.Value);
 Dictionary<string, HashSet<string>> innerSquare = [];
 var visited = outerSquare.Keys.ToHashSet();
@@ -56,3 +58,28 @@ while (count > 1)
 }
 
 Console.WriteLine($"Part 1 solution: {innerSquare.Keys.First()}");
+
+// Part 2
+
+var connectionsFrom1To2026 = CalculateFromTo(edges, "1", "2026");
+
+Console.WriteLine();
+
+static HashSet<string> CalculateFromTo(Dictionary<string, HashSet<string>> edges, string edge, string target)
+{
+    var visited = new HashSet<string>();
+
+    if (edge != target)
+    {
+        var connections = edges[edge];
+
+        foreach (var connection in connections)
+        {
+            CalculateFromTo(edges, connection, target);
+        }
+    }
+
+    visited.Add(edge);
+
+    return visited;
+}
