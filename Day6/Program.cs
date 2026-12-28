@@ -84,6 +84,12 @@ static int FindLength(Dictionary<string, HashSet<string>> edges, string startEdg
     while (edgesToCheck.Count > 0)
     {
         var (edge, length) = edgesToCheck.Dequeue();
+
+        if (checkedEdges.Contains(edge))
+        {
+            continue;
+        }
+
         var connections = edges[edge];
 
         foreach (var connection in connections)
@@ -96,11 +102,7 @@ static int FindLength(Dictionary<string, HashSet<string>> edges, string startEdg
             }
 
             checkedEdges.Add(edge);
-
-            if (!checkedEdges.Contains(connection))
-            {
-                edgesToCheck.Enqueue((connection, length + 1));
-            }
+            edgesToCheck.Enqueue((connection, length + 1));
         }
 
         if (found)
@@ -114,11 +116,12 @@ static int FindLength(Dictionary<string, HashSet<string>> edges, string startEdg
 
 static HashSet<string> FindPossibleCoordinates(int length, int x, int y)
 {
-    int from = 1;
-    int to = length - 1;
+    int from = 0;
+    int to = length;
+
     var possibleCoordinates = new HashSet<string>();
 
-    while (from != length - 1)
+    while (from != length)
     {
         possibleCoordinates.Add($"{x + from},{y + to}");
         possibleCoordinates.Add($"{x - from},{y - to}");
