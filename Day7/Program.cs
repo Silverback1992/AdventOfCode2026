@@ -41,8 +41,8 @@ do
             if (locations.ContainsKey(name))
             {
                 var changes = parts[2].Split(",");
-                int x = locations[name].X + (int.Parse(changes[0]) > 0 ? int.Parse(changes[0]) : -int.Parse(changes[0]));
-                int y = locations[name].Y + (int.Parse(changes[1]) > 0 ? int.Parse(changes[1]) : -int.Parse(changes[1]));
+                int x = locations[name].X - int.Parse(changes[0]);
+                int y = locations[name].Y - int.Parse(changes[1]);
                 locations[fromLocation] = (x, y);
             }
         }
@@ -84,8 +84,7 @@ Console.WriteLine($"Part 1 solution: {locations["SHOVEL"]}");
 
 // Part 2
 
-bool asd = locations.ContainsKey("X");
-bool dsa = locations.ContainsKey("FRJKTS");
+var builtFunctions = new Dictionary<string, (int X, int Y)>();
 
 Console.WriteLine();
 
