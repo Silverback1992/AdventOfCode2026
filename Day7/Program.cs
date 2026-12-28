@@ -1,8 +1,6 @@
 ﻿var lines = await File.ReadAllLinesAsync("input.txt");
 
-var locations = new Dictionary<string, (int, int)>();
-
-//var distinctLocations = lines.Select(line => line.Split(" ")[0]).Distinct();
+var locations = new Dictionary<string, (int X, int Y)>();
 
 while (!locations.ContainsKey("SHOVEL"))
 {
@@ -27,26 +25,8 @@ while (!locations.ContainsKey("SHOVEL"))
             {
                 string name = parts[0];
                 var changes = parts[2].Split(",");
-                int x;
-                int y;
-
-                if (changes[0].Contains('+'))
-                {
-                    x = locations[fromLocation].Item1 + int.Parse(changes[0].Trim('+'));
-                }
-                else
-                {
-                    x = locations[fromLocation].Item1 - int.Parse(changes[0].Trim('-'));
-                }
-
-                if (changes[1].Contains('+'))
-                {
-                    y = locations[fromLocation].Item2 + int.Parse(changes[1].Trim('+'));
-                }
-                else
-                {
-                    y = locations[fromLocation].Item2 - int.Parse(changes[1].Trim('-'));
-                }
+                int x = locations[fromLocation].X + int.Parse(changes[0]);
+                int y = locations[fromLocation].Y + int.Parse(changes[1]);
 
                 locations[name] = (x, y);
             }
@@ -61,8 +41,8 @@ while (!locations.ContainsKey("SHOVEL"))
             {
                 string name = parts[0];
 
-                int x = (locations[location1].Item1 + locations[location2].Item1) / 2;
-                int y = (locations[location1].Item2 + locations[location2].Item2) / 2;
+                int x = (locations[location1].X + locations[location2].X) / 2;
+                int y = (locations[location1].Y + locations[location2].Y) / 2;
                 locations[name] = (x, y);
             }
         }
