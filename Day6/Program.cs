@@ -61,25 +61,67 @@ Console.WriteLine($"Part 1 solution: {innerSquare.Keys.First()}");
 
 // Part 2
 
-var connectionsFrom1To2026 = CalculateFromTo(edges, "1", "2026");
+//var outMostConnections = new Dictionary<string, HashSet<string>>();
 
-Console.WriteLine();
+//while (!outMostConnections.ContainsKey("2026")) { 
+//}
 
-static HashSet<string> CalculateFromTo(Dictionary<string, HashSet<string>> edges, string edge, string target)
+var edgesToCheck = new Queue<string>();
+edgesToCheck.Enqueue("1");
+bool found = false;
+int routeLength = 1;
+
+while (edgesToCheck.Count > 0)
 {
-    var visited = new HashSet<string>();
+    var edge = edgesToCheck.Dequeue();
+    var connections = edges[edge];
 
-    if (edge != target)
+    foreach (var connection in connections)
     {
-        var connections = edges[edge];
-
-        foreach (var connection in connections)
+        if (connection == "2026")
         {
-            CalculateFromTo(edges, connection, target);
+            found = true;
+            break;
+        }
+
+        if (!edgesToCheck.Contains(connection))
+        {
+            edgesToCheck.Enqueue(connection);
         }
     }
 
-    visited.Add(edge);
-
-    return visited;
+    if (found)
+    {
+        break;
+    }
 }
+
+//var connectionsFrom1To2026 = LengthCalculator(edges, "1", "2026", 0);
+
+Console.WriteLine();
+
+//static int LengthCalculator(Dictionary<string, HashSet<string>> edges, string edge, string target, int routeLength)
+//{
+//    var connections = edges[edge];
+//    routeLength++;
+
+//    //if (!connections.Contains(target))
+//    //{
+//    //    foreach (var connection in connections)
+//    //    {
+//    //        LengthCalculator(edges, connection, target, routeLength);
+//    //    }
+//    //}
+
+//    foreach (var connection in connections)
+//    {
+//        if (connection == target)
+//        {
+//            return routeLength;
+//        }
+
+//        LengthCalculator(edges, connection, target, routeLength);
+//    }
+
+//    return routeLength;
+//}
