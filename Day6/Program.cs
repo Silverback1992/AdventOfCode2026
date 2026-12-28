@@ -61,67 +61,73 @@ Console.WriteLine($"Part 1 solution: {innerSquare.Keys.First()}");
 
 // Part 2
 
-//var outMostConnections = new Dictionary<string, HashSet<string>>();
+int lengthFrom1To2026 = FindLength(edges, "1", "2026");
+int lengthFrom2To2026 = FindLength(edges, "2", "2026");
+int lengthFrom3To2026 = FindLength(edges, "3", "2026");
 
-//while (!outMostConnections.ContainsKey("2026")) { 
-//}
+var possibleCoordinates1 = FindPossibleCoordinates(lengthFrom1To2026, 47, 30);
+var possibleCoordinates2 = FindPossibleCoordinates(lengthFrom2To2026, 29, 59);
+var possibleCoordinates3 = FindPossibleCoordinates(lengthFrom3To2026, 56, 35);
 
-var edgesToCheck = new Queue<string>();
-edgesToCheck.Enqueue("1");
-bool found = false;
-int routeLength = 1;
-
-while (edgesToCheck.Count > 0)
-{
-    var edge = edgesToCheck.Dequeue();
-    var connections = edges[edge];
-
-    foreach (var connection in connections)
-    {
-        if (connection == "2026")
-        {
-            found = true;
-            break;
-        }
-
-        if (!edgesToCheck.Contains(connection))
-        {
-            edgesToCheck.Enqueue(connection);
-        }
-    }
-
-    if (found)
-    {
-        break;
-    }
-}
-
-//var connectionsFrom1To2026 = LengthCalculator(edges, "1", "2026", 0);
+var result = possibleCoordinates1.Intersect(possibleCoordinates2).Intersect(possibleCoordinates3);
 
 Console.WriteLine();
 
-//static int LengthCalculator(Dictionary<string, HashSet<string>> edges, string edge, string target, int routeLength)
-//{
-//    var connections = edges[edge];
-//    routeLength++;
+static int FindLength(Dictionary<string, HashSet<string>> edges, string startEdge, string targetEdge)
+{
+    bool found = false;
+    int finalLength = 0;
+    var checkedEdges = new HashSet<string>();
+    var edgesToCheck = new Queue<(string edge, int length)>();
+    edgesToCheck.Enqueue((startEdge, 0));
 
-//    //if (!connections.Contains(target))
-//    //{
-//    //    foreach (var connection in connections)
-//    //    {
-//    //        LengthCalculator(edges, connection, target, routeLength);
-//    //    }
-//    //}
+    while (edgesToCheck.Count > 0)
+    {
+        var (edge, length) = edgesToCheck.Dequeue();
+        var connections = edges[edge];
 
-//    foreach (var connection in connections)
-//    {
-//        if (connection == target)
-//        {
-//            return routeLength;
-//        }
+        foreach (var connection in connections)
+        {
+            if (connection == targetEdge)
+            {
+                found = true;
+                finalLength = length + 1;
+                break;
+            }
 
-//        LengthCalculator(edges, connection, target, routeLength);
-//    }
+            checkedEdges.Add(edge);
 
-//    return routeLength;
-//}
+            if (!checkedEdges.Contains(connection))
+            {
+                edgesToCheck.Enqueue((connection, length + 1));
+            }
+        }
+
+        if (found)
+        {
+            break;
+        }
+    }
+
+    return finalLength;
+}
+
+static HashSet<string> FindPossibleCoordinates(int length, int x, int y)
+{
+    int from = 1;
+    int to = length - 1;
+    var possibleCoordinates = new HashSet<string>();
+
+    while (from != length - 1)
+    {
+        possibleCoordinates.Add($"{x + from},{y + to}");
+        possibleCoordinates.Add($"{x - from},{y - to}");
+        possibleCoordinates.Add($"{x + from},{y - to}");
+        possibleCoordinates.Add($"{x - from},{y + to}");
+
+        from++;
+        to--;
+    }
+
+    return possibleCoordinates;
+}
