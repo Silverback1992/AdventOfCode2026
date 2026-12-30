@@ -1,42 +1,50 @@
 ﻿using System.Text;
 
-int n = 4;
-int k = 6;
+int n = 10;
+int k = 300;
 int currentRow = 1;
 int minK = 1;
 int maxK = (int)Math.Pow(2, n - 1);
 
 // Naive(n, k);
 
-Solution(0, n, k, currentRow, minK, maxK);
+int solution = Solution(0, n, k, currentRow, minK, maxK);
+
+Console.WriteLine(solution);
 
 
-static void Solution(int treeNode, int n, int k, int currentRow, int minK, int maxK)
+static int Solution(int treeNode, int n, int k, int currentRow, int minK, int maxK)
 {
     if (currentRow == n)
     {
-        Console.WriteLine($"Solution: {treeNode}");
-        return;
+        return treeNode;
     }
 
     if (treeNode == 0)
     {
-        if (something)
+        if (k < minK + (maxK - minK + 1) / 2)
         {
-            maxK = maxK - (int)Math.Pow(2, n - currentRow);
-            Solution(0, n, k, currentRow + 1, minK, maxK);
+            maxK = maxK - (int)Math.Pow(2, n - currentRow - 1);
+            return Solution(0, n, k, currentRow + 1, minK, maxK);
         }
         else
         {
-            minK = minK + (int)Math.Pow(2, n - currentRow);
-            Solution(1, n, k, currentRow + 1, minK, maxK);
+            minK = minK + (int)Math.Pow(2, n - currentRow - 1);
+            return Solution(1, n, k, currentRow + 1, minK, maxK);
         }
     }
-
-    if (treeNode == 1)
+    else
     {
-        Solution(1, n, k, currentRow + 1, minK, maxK);
-        Solution(0, n, k, currentRow + 1, minK, maxK);
+        if (k < minK + (maxK - minK + 1) / 2)
+        {
+            maxK = maxK - (int)Math.Pow(2, n - currentRow - 1);
+            return Solution(1, n, k, currentRow + 1, minK, maxK);
+        }
+        else
+        {
+            minK = minK + (int)Math.Pow(2, n - currentRow - 1);
+            return Solution(0, n, k, currentRow + 1, minK, maxK);
+        }
     }
 }
 
