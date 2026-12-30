@@ -3,54 +3,40 @@
 int n = 4;
 int k = 6;
 int currentRow = 1;
-int currentIndex = 1;
+int minK = 1;
+int maxK = (int)Math.Pow(2, n - 1);
 
 // Naive(n, k);
 
-Solution(0, n, k, currentRow, currentIndex);
+Solution(0, n, k, currentRow, minK, maxK);
 
 
-static void Solution(int treeNode, int n, int k, int currentRow, int currentIndex)
+static void Solution(int treeNode, int n, int k, int currentRow, int minK, int maxK)
 {
     if (currentRow == n)
     {
-        currentIndex++;
-
-        if (currentIndex == k)
-        {
-            Console.WriteLine($"Solution: {treeNode}");
-            return;
-        }
+        Console.WriteLine($"Solution: {treeNode}");
+        return;
     }
 
     if (treeNode == 0)
     {
-        if (currentRow == n)
+        if (something)
         {
-            Solution(0, n, k, currentRow, currentIndex);
-            Solution(1, n, k, currentRow, currentIndex);
+            maxK = maxK - (int)Math.Pow(2, n - currentRow);
+            Solution(0, n, k, currentRow + 1, minK, maxK);
         }
-
-        if (currentRow < n)
+        else
         {
-            Solution(0, n, k, currentRow + 1, currentIndex);
-            Solution(1, n, k, currentRow + 1, currentIndex);
+            minK = minK + (int)Math.Pow(2, n - currentRow);
+            Solution(1, n, k, currentRow + 1, minK, maxK);
         }
     }
 
     if (treeNode == 1)
     {
-        if (currentRow == n)
-        {
-            Solution(0, n, k, currentRow, currentIndex);
-            Solution(1, n, k, currentRow, currentIndex);
-        }
-
-        if (currentRow < n)
-        {
-            Solution(1, n, k, currentRow + 1, currentIndex);
-            Solution(0, n, k, currentRow + 1, currentIndex);
-        }
+        Solution(1, n, k, currentRow + 1, minK, maxK);
+        Solution(0, n, k, currentRow + 1, minK, maxK);
     }
 }
 
